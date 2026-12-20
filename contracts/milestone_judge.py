@@ -101,8 +101,16 @@ The results list must have exactly {len(criteria)} entries, in criteria order.""
             results = result.get("results", [])
             if len(results) != len(criteria):
                 raise gl.vm.UserError("assessment did not cover every criterion")
+            # Every pass value must be a JSON boolean. Never coerce:
+            # bool("false") is True, so a string verdict would silently
+            # accept a milestone the assessor meant to reject.
+            for entry in results:
+                if not isinstance(entry, dict) or type(entry.get("pass")) is not bool:
+                    raise gl.vm.UserError(
+                        "each assessment pass value must be a JSON boolean"
+                    )
             return {
-                "passes": [bool(entry.get("pass")) for entry in results],
+                "passes": [entry["pass"] for entry in results],
                 "notes": [str(entry.get("note", ""))[:200] for entry in results],
                 "rationale": str(result.get("rationale", ""))[:500],
             }

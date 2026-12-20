@@ -79,6 +79,26 @@ def test_one_failed_criterion_rejects_with_breakdown(
     assert rep["criteria_total"] == 3
 
 
+def test_string_pass_value_is_rejected_not_coerced(
+    direct_vm, direct_deploy, direct_alice, direct_bob
+):
+    # Regression: bool("false") is True, so a string verdict must never be
+    # coerced into a pass. The adjudication must fail and record nothing.
+    contract, milestone_id = _open_milestone(
+        direct_vm, direct_deploy, direct_alice, direct_bob
+    )
+    _mock_assessment(direct_vm, ["false", True, True])
+    with direct_vm.expect_revert("must be a JSON boolean"):
+        contract.adjudicate(milestone_id)
+
+    milestone = contract.get_milestone(milestone_id)
+    assert milestone["status"] == "submitted"
+    assert milestone["criteria_passed"] == 0
+    rep = contract.get_reputation(to_hex(direct_bob))
+    assert rep["adjudicated"] == 0
+    assert rep["accepted"] == 0
+
+
 def test_reputation_accumulates_across_milestones(
     direct_vm, direct_deploy, direct_alice, direct_bob
 ):
