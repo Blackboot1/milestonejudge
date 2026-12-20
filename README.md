@@ -6,8 +6,8 @@ agree on the verdict.
 
 **Live demo:** https://blackboot1.github.io/milestonejudge/
 **Contract (GenLayer Studio, chain 61999):**
-`0x5Bb79C9B600548319ea9E7C3DddD2c7595BBF7B5`
-([explorer](https://explorer-studio.genlayer.com/address/0x5Bb79C9B600548319ea9E7C3DddD2c7595BBF7B5))
+`0xa893f8099bef5F95Fd892236889bfE8205342A49`
+([explorer](https://explorer-studio.genlayer.com/address/0xa893f8099bef5F95Fd892236889bfE8205342A49))
 
 ## How it works
 
@@ -42,7 +42,7 @@ against the public deliverable https://github.com/Blackboot1/scorecast and
 ## Repository layout
 
 - `contracts/milestone_judge.py` — the Intelligent Contract (original code).
-- `tests/direct/` — direct-mode tests with web + LLM mocked (7 tests).
+- `tests/direct/` — direct-mode tests with web + LLM mocked (8 tests).
 - `frontend/` — Next.js static export; reads without a wallet, writes via
   MetaMask on GenLayer Studio.
 

@@ -6,7 +6,7 @@ import { studionet } from "genlayer-js/chains";
 
 const CONTRACT =
   process.env.NEXT_PUBLIC_CONTRACT_ADDRESS ||
-  "0x5Bb79C9B600548319ea9E7C3DddD2c7595BBF7B5";
+  "0xa893f8099bef5F95Fd892236889bfE8205342A49";
 
 type BreakdownRow = { criterion: string; pass: boolean; note: string };
 type Milestone = {
